@@ -1,0 +1,61 @@
+# LanDen Labs Homebrew Tap
+
+Homebrew casks for LanDen Labs macOS desktop widgets.
+
+| Cask | App |
+|------|-----|
+| `mac-widget-perf`  | [MacWidgetPerf](https://github.com/landenlabs/mac-widget-perf): live CPU, disk and network strip charts |
+| `mac-widget-time`  | [MacWidgetTime](https://github.com/landenlabs/mac-widget-time): world clock for multiple cities |
+| `mac-widget-timer` | [MacWidgetTimer](https://github.com/landenlabs/mac-widget-timer): countdown timers, stopwatches and alarms |
+
+## Install
+
+```
+brew tap landenlabs/tap
+brew install --cask mac-widget-perf
+brew install --cask mac-widget-time
+brew install --cask mac-widget-timer
+```
+
+Or in one step, without tapping first:
+
+```
+brew install --cask landenlabs/tap/mac-widget-time
+```
+
+If Homebrew says the tap is not trusted (Homebrew 7+ requires trust for third-party taps), run:
+
+```
+brew trust --tap landenlabs/tap
+```
+
+Upgrade with `brew upgrade --cask`. Remove with `brew uninstall --cask mac-widget-time`.
+Add `--zap` to also delete the app's settings.
+
+The apps are ad-hoc signed, not notarized by Apple. Each cask removes the download
+quarantine flag after install, so Gatekeeper doesn't block the first launch.
+
+## Maintainer: releasing a new version
+
+1. In the app repo, bump `VERSION`, commit, then tag and push:
+   ```
+   git tag v6.12.01
+   git push origin v6.12.01
+   ```
+   The repo's `release.yml` workflow runs `Packaging/make_dist.sh` and publishes
+   `<App>-v<version>.dmg`, `.zip` and `.sha256` files to a GitHub Release.
+2. When the release exists, update the cask here:
+   ```
+   scripts/update-cask.sh mac-widget-time
+   ```
+   This reads the version and sha256 from the latest release.
+3. Check it, then commit and push:
+   ```
+   brew audit --cask --strict landenlabs/tap/mac-widget-time
+   brew install --cask landenlabs/tap/mac-widget-time
+   git commit -am "mac-widget-time 6.12.01"
+   git push
+   ```
+
+Note: for `brew tap landenlabs/tap` to work, the GitHub repo must be named
+`landenlabs/homebrew-tap`. Homebrew adds the `homebrew-` prefix itself.
