@@ -13,23 +13,16 @@ Homebrew casks for LanDen Labs macOS desktop widgets.
 
 ```
 brew tap landenlabs/tap
+brew trust --tap landenlabs/tap
 brew install --cask mac-widget-battery
 brew install --cask mac-widget-perf
 brew install --cask mac-widget-time
 brew install --cask mac-widget-timer
 ```
 
-Or in one step, without tapping first:
-
-```
-brew install --cask landenlabs/tap/mac-widget-time
-```
-
-If Homebrew says the tap is not trusted (Homebrew 7+ requires trust for third-party taps), run:
-
-```
-brew trust --tap landenlabs/tap
-```
+Homebrew 7+ requires you to trust third-party taps. Without `brew trust`, the install
+still works, but Homebrew then hides the apps from `brew list`, `brew outdated` and
+`brew upgrade`.
 
 Upgrade with `brew upgrade --cask`. Remove with `brew uninstall --cask mac-widget-time`.
 Add `--zap` to also delete the app's settings.
