@@ -30,6 +30,38 @@ Add `--zap` to also delete the app's settings.
 The apps are ad-hoc signed, not notarized by Apple. Each cask removes the download
 quarantine flag after install, so Gatekeeper doesn't block the first launch.
 
+## List and inspect
+
+`brew list` doesn't accept wildcards, so filter its output with `grep`.
+
+Installed apps:
+
+```
+brew list --cask | grep mac-widget
+brew list --cask --versions | grep mac-widget
+```
+
+All apps the tap offers, installed or not:
+
+```
+brew search /mac-widget/
+brew tap-info landenlabs/tap
+```
+
+One app's details (version, install state, artifacts):
+
+```
+brew info --cask mac-widget-timer
+```
+
+Check for updates:
+
+```
+brew outdated --cask | grep mac-widget
+```
+
+These commands only show the apps after `brew trust --tap landenlabs/tap`.
+
 ## Maintainer: releasing a new version
 
 1. In the app repo, bump `VERSION`, commit, then tag and push:
