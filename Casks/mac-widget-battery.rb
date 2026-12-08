@@ -1,6 +1,6 @@
 cask "mac-widget-battery" do
-  version "6.09.05"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "6.12.05"
+  sha256 "29bd95ebf1d590c1932700bd6acdef47d2f213c7e30506f3e78ad6c9090d3617"
 
   url "https://github.com/landenlabs/mac-widget-battery/releases/download/v#{version}/MacWidgetBattery-v#{version}.dmg"
   name "MacWidgetBattery"

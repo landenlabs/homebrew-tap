@@ -1,6 +1,6 @@
 cask "mac-widget-time" do
-  version "6.09.05"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "6.12.05"
+  sha256 "8f31c1f2e8371487011b3a96880dfb324aba5c0347603a7078e536c3a7e4a735"
 
   url "https://github.com/landenlabs/mac-widget-time/releases/download/v#{version}/MacWidgetTime-v#{version}.dmg"
   name "MacWidgetTime"
