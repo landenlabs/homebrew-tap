@@ -1,6 +1,6 @@
 cask "mac-widget-perf" do
-  version "6.09.05"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "6.12.05"
+  sha256 "cf534782f15399e2b77b92cb60f4d6294750965479cce94b625caab0ed9278a5"
 
   url "https://github.com/landenlabs/mac-widget-perf/releases/download/v#{version}/MacWidgetPerf-v#{version}.dmg"
   name "MacWidgetPerf"

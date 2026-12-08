@@ -4,6 +4,7 @@ Homebrew casks for LanDen Labs macOS desktop widgets.
 
 | Cask | App |
 |------|-----|
+| `mac-widget-battery` | [MacWidgetBattery](https://github.com/landenlabs/mac-widget-battery): laptop and Bluetooth device battery levels |
 | `mac-widget-perf`  | [MacWidgetPerf](https://github.com/landenlabs/mac-widget-perf): live CPU, disk and network strip charts |
 | `mac-widget-time`  | [MacWidgetTime](https://github.com/landenlabs/mac-widget-time): world clock for multiple cities |
 | `mac-widget-timer` | [MacWidgetTimer](https://github.com/landenlabs/mac-widget-timer): countdown timers, stopwatches and alarms |
@@ -12,6 +13,7 @@ Homebrew casks for LanDen Labs macOS desktop widgets.
 
 ```
 brew tap landenlabs/tap
+brew install --cask mac-widget-battery
 brew install --cask mac-widget-perf
 brew install --cask mac-widget-time
 brew install --cask mac-widget-timer
