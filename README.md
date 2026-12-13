@@ -1,6 +1,8 @@
 # LanDen Labs Homebrew Tap
 
-Homebrew casks for LanDen Labs macOS desktop widgets.
+Homebrew casks for LanDen Labs macOS desktop widgets and command-line tools.
+
+## Desktop widgets
 
 | Cask | App |
 |------|-----|
@@ -8,6 +10,18 @@ Homebrew casks for LanDen Labs macOS desktop widgets.
 | `mac-widget-perf`  | [MacWidgetPerf](https://github.com/landenlabs/mac-widget-perf): live CPU, disk and network strip charts |
 | `mac-widget-time`  | [MacWidgetTime](https://github.com/landenlabs/mac-widget-time): world clock for multiple cities |
 | `mac-widget-timer` | [MacWidgetTimer](https://github.com/landenlabs/mac-widget-timer): countdown timers, stopwatches and alarms |
+
+## Command-line tools
+
+| Cask | Tool |
+|------|------|
+| `lldu` | [lldu](https://github.com/landenlabs/lldu): disk space used by each directory |
+| `llrename` | [llrename](https://github.com/landenlabs/llrename): rename files and directories |
+| `llreplace` | [llreplace](https://github.com/landenlabs/llreplace): search and replace text in files |
+
+Each tool cask installs the release `.pkg`, which puts a universal (Apple silicon + Intel)
+binary in `/usr/local/bin`. The installer runs as root, so `brew install` asks for your
+password. The tools need macOS 15 (Sequoia) or later.
 
 ## Install
 
@@ -18,6 +32,7 @@ brew install --cask mac-widget-battery
 brew install --cask mac-widget-perf
 brew install --cask mac-widget-time
 brew install --cask mac-widget-timer
+brew install --cask lldu llrename llreplace
 ```
 
 Homebrew 7+ requires you to trust third-party taps. Without `brew trust`, the install
@@ -27,8 +42,10 @@ still works, but Homebrew then hides the apps from `brew list`, `brew outdated` 
 Upgrade with `brew upgrade --cask`. Remove with `brew uninstall --cask mac-widget-time`.
 Add `--zap` to also delete the app's settings.
 
-The apps are ad-hoc signed, not notarized by Apple. Each cask removes the download
-quarantine flag after install, so Gatekeeper doesn't block the first launch.
+The apps are ad-hoc signed, not notarized by Apple. Each widget cask removes the download
+quarantine flag after install, so Gatekeeper doesn't block the first launch. The tool pkgs
+are unsigned and their binaries ad-hoc signed; `brew uninstall --cask lldu` deletes the
+binary and its package receipt.
 
 ## List and inspect
 
@@ -75,7 +92,9 @@ These commands only show the apps after `brew trust --tap landenlabs/tap`.
    ```
    scripts/update-cask.sh mac-widget-time
    ```
-   This reads the version and sha256 from the latest release.
+   This reads the version and sha256 from the latest release. It also works for the tool
+   casks (`scripts/update-cask.sh lldu`); their tag workflow (`build.yml`) publishes
+   `<tool>-<version>-macos.pkg`, and the script hashes that file.
 3. Check it, then commit and push:
    ```
    brew audit --cask --strict landenlabs/tap/mac-widget-time
