@@ -16,6 +16,7 @@ Homebrew casks for LanDen Labs macOS desktop widgets and command-line tools.
 | Cask | Tool |
 |------|------|
 | `lldu` | [lldu](https://github.com/landenlabs/lldu): disk space used by each directory |
+| `lldupdir` | [lldupdir](https://github.com/landenlabs/lldupdir): find duplicate files and optionally delete them |
 | `llrename` | [llrename](https://github.com/landenlabs/llrename): rename files and directories |
 | `llreplace` | [llreplace](https://github.com/landenlabs/llreplace): search and replace text in files |
 
@@ -32,7 +33,7 @@ brew install --cask mac-widget-battery
 brew install --cask mac-widget-perf
 brew install --cask mac-widget-time
 brew install --cask mac-widget-timer
-brew install --cask lldu llrename llreplace
+brew install --cask lldu lldupdir llrename llreplace
 ```
 
 Homebrew 7+ requires you to trust third-party taps. Without `brew trust`, the install

@@ -9,7 +9,7 @@
 #
 # Usage:  scripts/update-cask.sh <cask> [version]
 #   cask     mac-widget-battery | mac-widget-perf | mac-widget-time | mac-widget-timer
-#            lldu | llrename | llreplace
+#            lldu | lldupdir | llrename | llreplace
 #   version  e.g. 6.11.30 (default: the repo's latest GitHub release)
 set -euo pipefail
 cd "$(dirname "$0")/.."
