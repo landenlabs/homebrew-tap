@@ -1,9 +1,10 @@
 # LanDen Labs Homebrew Tap
 
-Homebrew casks for LanDen Labs macOS desktop widgets.
+Homebrew casks for LanDen Labs macOS apps and desktop widgets.
 
 | Cask | App |
 |------|-----|
+| `mac-net-tool` | [MacNetTool](https://github.com/landenlabs/mac-net-tool): Wi-Fi and network inspector (nearby routers, channels, interfaces) |
 | `mac-widget-battery` | [MacWidgetBattery](https://github.com/landenlabs/mac-widget-battery): laptop and Bluetooth device battery levels |
 | `mac-widget-perf`  | [MacWidgetPerf](https://github.com/landenlabs/mac-widget-perf): live CPU, disk and network strip charts |
 | `mac-widget-time`  | [MacWidgetTime](https://github.com/landenlabs/mac-widget-time): world clock for multiple cities |
@@ -14,6 +15,7 @@ Homebrew casks for LanDen Labs macOS desktop widgets.
 ```
 brew tap landenlabs/tap
 brew trust --tap landenlabs/tap
+brew install --cask mac-net-tool
 brew install --cask mac-widget-battery
 brew install --cask mac-widget-perf
 brew install --cask mac-widget-time
